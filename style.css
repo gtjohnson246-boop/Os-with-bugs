@@ -6,165 +6,343 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
     overflow: hidden;
+    background: #080d1d;
 }
 
 .desktop {
-    height: 100vh;
+    height: 100dvh;
     width: 100vw;
-    background:
-        radial-gradient(circle at 70% 40%, #234e91, transparent 40%),
-        linear-gradient(135deg, #080d20, #101c3b, #07101e);
-    color: white;
     position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 70% 40%, #2866b5, transparent 40%),
+        linear-gradient(135deg,#080d20,#14264b,#07101e);
+    transition: background 0.3s;
 }
 
-.icons {
+.desktop-icons {
+    position: absolute;
+    top: 15px;
+    left: 15px;
     display: flex;
     flex-direction: column;
-    gap: 25px;
-    padding: 25px;
-    width: 100px;
+    gap: 20px;
 }
 
-.app {
+.desktop-icons div {
+    width: 75px;
+    padding: 10px 3px;
+    border-radius: 8px;
     text-align: center;
+    font-size: 30px;
     cursor: pointer;
-    padding: 10px;
-    border-radius: 10px;
 }
 
-.app:hover {
-    background: #ffffff22;
+.desktop-icons div:hover {
+    background: #ffffff25;
 }
 
-.app span {
-    font-size: 35px;
-}
-
-.app p {
+.desktop-icons span {
+    display: block;
     font-size: 12px;
     margin-top: 5px;
 }
 
-.taskbar {
+#taskbar {
+    height: 55px;
     position: absolute;
     bottom: 0;
     width: 100%;
-    height: 60px;
-    background: #101522dd;
-    backdrop-filter: blur(20px);
     display: flex;
     align-items: center;
-    padding: 0 20px;
-    gap: 15px;
-    border-top: 1px solid #ffffff22;
+    padding: 0 12px;
+    gap: 10px;
+    background: #101725eF;
+    backdrop-filter: blur(25px);
+    border-top: 1px solid #ffffff25;
+    z-index: 10000;
 }
 
 .start-button {
-    background: #ffffff18;
+    height: 40px;
+    width: 45px;
     border: none;
     color: white;
     font-size: 25px;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+    border-radius: 10px;
+    background: #ffffff20;
     cursor: pointer;
 }
 
-.start-button:hover {
-    background: #ffffff35;
+#taskbarApps {
+    display: flex;
+    gap: 6px;
+    overflow: auto;
 }
 
-.taskbar-name {
-    font-weight: bold;
-    letter-spacing: 2px;
+.task-app {
+    padding: 10px;
+    color: white;
+    background: #ffffff12;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
 }
 
-.taskbar-right {
+.task-app.active {
+    background: #2876d9;
+}
+
+.system-tray {
     margin-left: auto;
     display: flex;
-    gap: 20px;
-    font-size: 13px;
+    gap: 15px;
+    font-size: 12px;
 }
 
 .start-menu {
     display: none;
     position: absolute;
-    bottom: 75px;
-    left: 15px;
-    width: 260px;
+    bottom: 65px;
+    left: 10px;
+    width: 280px;
     padding: 20px;
-    border-radius: 18px;
-    background: #151e31ee;
-    backdrop-filter: blur(20px);
-    border: 1px solid #ffffff25;
+    border-radius: 16px;
+    background: #131d31f5;
+    backdrop-filter: blur(25px);
+    border: 1px solid #ffffff30;
+    z-index: 9999;
 }
 
 .start-menu h2 {
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
 .start-menu input {
     width: 100%;
     padding: 12px;
-    border-radius: 8px;
     border: none;
-    margin-bottom: 15px;
-}
-
-.start-menu div {
-    padding: 13px;
-    cursor: pointer;
     border-radius: 8px;
+    margin-bottom: 10px;
 }
 
-.start-menu div:hover {
+.start-menu button,
+.recovery button {
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.app-entry {
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.app-entry:hover {
     background: #ffffff20;
 }
 
 .window {
-    display: none;
     position: absolute;
-    top: 15%;
-    left: 20%;
-    width: 60%;
-    height: 55%;
-    background: #121a2bee;
+    top: 12%;
+    left: 18%;
+    width: min(650px, 80vw);
+    height: min(430px, 70vh);
+    min-width: 280px;
+    min-height: 200px;
+    background: #172238f5;
     backdrop-filter: blur(25px);
-    border: 1px solid #ffffff30;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 20px 70px #0008;
+    border: 1px solid #ffffff35;
+    border-radius: 12px;
+    overflow: auto;
+    resize: both;
+    box-shadow: 0 20px 60px #0008;
+    z-index: 10;
 }
 
 .window-header {
-    height: 48px;
-    background: #ffffff12;
+    height: 42px;
+    padding: 0 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 15px;
+    background: #ffffff12;
+    cursor: grab;
+    position: sticky;
+    top: 0;
+    z-index: 2;
 }
 
 .window-header button {
-    background: #ff4545;
+    background: #ed414b;
     border: none;
     color: white;
-    padding: 7px 12px;
-    border-radius: 6px;
+    border-radius: 5px;
+    padding: 6px 12px;
     cursor: pointer;
 }
 
 .window-content {
-    padding: 25px;
+    padding: 18px;
+    overflow-wrap: anywhere;
 }
 
-@media(max-width: 600px) {
+.window-content button,
+.window-content select {
+    padding: 9px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.window-content button {
+    background: #286dcc;
+    color: white;
+}
+
+.file-item {
+    padding: 12px;
+    margin: 5px 0;
+    background: #ffffff12;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.file-item:hover {
+    background: #ffffff30;
+}
+
+.file-item button {
+    background: #b52d40;
+}
+
+.file-toolbar {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.store-item {
+    background: #ffffff12;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.lock-screen,
+.recovery {
+    position: fixed;
+    inset: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg,#080e25,#173c70,#07101e);
+    text-align: center;
+}
+
+.lock-content {
+    width: 90%;
+    max-width: 400px;
+}
+
+.lock-time {
+    font-size: 75px;
+    font-weight: 200;
+}
+
+.lock-content input {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 20px 0;
+    border: none;
+    border-radius: 8px;
+}
+
+.lock-content button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    background: #2876d9;
+    color: white;
+    cursor: pointer;
+}
+
+.recovery {
+    display: none;
+    background: #0877ad;
+    color: white;
+    text-align: left;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.recovery-content {
+    max-width: 700px;
+    width: 85%;
+}
+
+.sad-face {
+    font-size: 100px;
+    margin-bottom: 20px;
+}
+
+.recovery h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.recovery p {
+    margin: 15px 0;
+}
+
+.progress {
+    height: 6px;
+    background: #ffffff50;
+    margin-top: 25px;
+}
+
+.progress div {
+    width: 0%;
+    height: 100%;
+    background: white;
+}
+
+.recovery button {
+    background: white;
+    color: #0877ad;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width:600px) {
     .window {
-        left: 5%;
-        width: 90%;
-        height: 65%;
+        left: 3%;
+        top: 8%;
+        width: 94%;
+        height: 78%;
+    }
+
+    .desktop-icons {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .desktop-icons div {
+        width: 65px;
     }
 }
