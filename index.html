@@ -1,68 +1,157 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA OS</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101a30">
+    <title>NOVA OS 3.0</title>
+    <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
+<!-- LOCK SCREEN -->
 <div id="lockScreen" class="lock-screen">
     <div class="lock-content">
         <div id="lockTime" class="lock-time">00:00</div>
-        <h2>NOVA OS</h2>
+        <div id="lockDate" class="lock-date"></div>
+        <h1>NOVA OS</h1>
         <p>Welcome back</p>
-        <input id="username" placeholder="Enter your name">
-        <button onclick="login()">Sign in →</button>
+        <input id="username" placeholder="Enter your name" maxlength="24">
+        <button id="loginButton">Sign in →</button>
     </div>
 </div>
 
-<div id="recoveryScreen" class="recovery">
-    <div class="recovery-content">
+<!-- BLUE SCREEN -->
+<div id="blueScreen" class="blue-screen">
+    <div class="blue-content">
         <div class="sad-face">:(</div>
         <h1>Your PC ran into a problem</h1>
         <p>A critical system component is missing or corrupted.</p>
         <p>System32 could not be found.</p>
-        <div class="progress">
-            <div id="recoveryProgress"></div>
+        <div class="progress-track">
+            <div id="crashProgress"></div>
         </div>
-        <p id="recoveryText">Collecting error information... 0%</p>
-        <button onclick="recoverSystem()">Advanced recovery options</button>
+        <p id="crashText">Collecting error information... 0%</p>
     </div>
 </div>
 
+<!-- WINDOWS RECOVERY -->
+<div id="recoveryScreen" class="recovery">
+    <div class="recovery-content">
+
+        <div class="recovery-heading">
+            <div class="recovery-logo">⊞</div>
+            <div>
+                <h1>Windows Recovery Environment</h1>
+                <p>Choose an option</p>
+            </div>
+        </div>
+
+        <div id="recoveryMain" class="recovery-options">
+
+            <button class="recovery-option" onclick="continueNOVA()">
+                <span class="option-icon">▶</span>
+                <span>
+                    <strong>Continue</strong>
+                    <small>Exit and continue to NOVA OS</small>
+                </span>
+            </button>
+
+            <button class="recovery-option" onclick="showTroubleshoot()">
+                <span class="option-icon">🔧</span>
+                <span>
+                    <strong>Troubleshoot</strong>
+                    <small>Reset your PC or see advanced options</small>
+                </span>
+            </button>
+
+            <button class="recovery-option" onclick="turnOff()">
+                <span class="option-icon">⏻</span>
+                <span>
+                    <strong>Turn off your PC</strong>
+                    <small>Shut down this virtual computer</small>
+                </span>
+            </button>
+
+        </div>
+
+        <div id="repairPanel"></div>
+    </div>
+</div>
+
+<!-- DESKTOP -->
 <div id="desktop" class="desktop">
 
     <div class="desktop-icons">
-        <div onclick="openApp('Files')">📁<span>This PC</span></div>
-        <div onclick="openApp('Browser')">🌐<span>Browser</span></div>
-        <div onclick="openApp('Store')">🛍️<span>App Store</span></div>
-        <div onclick="openApp('Settings')">⚙️<span>Settings</span></div>
-        <div onclick="openApp('About')">💻<span>About NOVA</span></div>
+
+        <div class="desktop-icon" onclick="openApp('Files')">
+            <span>🖥️</span>
+            <small>This PC</small>
+        </div>
+
+        <div class="desktop-icon" onclick="openApp('Browser')">
+            <span>🌐</span>
+            <small>Browser</small>
+        </div>
+
+        <div class="desktop-icon" onclick="openApp('Store')">
+            <span>🛍️</span>
+            <small>App Store</small>
+        </div>
+
+        <div class="desktop-icon" onclick="openApp('Settings')">
+            <span>⚙️</span>
+            <small>Settings</small>
+        </div>
+
+        <div class="desktop-icon" onclick="openApp('About')">
+            <span>💻</span>
+            <small>About NOVA</small>
+        </div>
+
     </div>
 
+    <!-- APP WINDOWS -->
     <div id="windows"></div>
 
+    <!-- START MENU -->
     <div id="startMenu" class="start-menu">
+
         <h2>NOVA OS</h2>
-        <input id="appSearch" placeholder="Search apps..." oninput="filterApps()">
+
+        <input
+            id="appSearch"
+            placeholder="Search applications..."
+            oninput="filterApps()"
+        >
+
         <div id="appList"></div>
-        <button onclick="lockPC()">Lock device</button>
+
+        <div class="start-footer">
+            <span id="startUsername">User</span>
+            <button onclick="lockPC()">⏻</button>
+        </div>
+
     </div>
 
+    <!-- TASKBAR -->
     <div id="taskbar">
-        <button class="start-button" onclick="toggleStart()">◈</button>
+
+        <button class="start-button" onclick="toggleStart()">⊞</button>
+
         <div id="taskbarApps"></div>
+
         <div class="system-tray">
             <span>◉ Wi-Fi</span>
-            <span id="clock"></span>
+            <span>🔊</span>
+            <span id="clock">00:00</span>
         </div>
+
     </div>
 
 </div>
 
-<script src="script.js"></script>
+<script src="./script.js"></script>
 </body>
 </html>
+
