@@ -1,67 +1,68 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NOVA OS</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA OS</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="desktop">
+<div id="lockScreen" class="lock-screen">
+    <div class="lock-content">
+        <div id="lockTime" class="lock-time">00:00</div>
+        <h2>NOVA OS</h2>
+        <p>Welcome back</p>
+        <input id="username" placeholder="Enter your name">
+        <button onclick="login()">Sign in →</button>
+    </div>
+</div>
 
-        <div class="icons">
-            <div class="app" onclick="openApp('Files')">
-                <span>📁</span>
-                <p>Files</p>
-            </div>
-
-            <div class="app" onclick="openApp('Browser')">
-                <span>🌐</span>
-                <p>Browser</p>
-            </div>
-
-            <div class="app" onclick="openApp('Settings')">
-                <span>⚙️</span>
-                <p>Settings</p>
-            </div>
-
-            <div class="app" onclick="openApp('About NOVA')">
-                <span>💻</span>
-                <p>About</p>
-            </div>
+<div id="recoveryScreen" class="recovery">
+    <div class="recovery-content">
+        <div class="sad-face">:(</div>
+        <h1>Your PC ran into a problem</h1>
+        <p>A critical system component is missing or corrupted.</p>
+        <p>System32 could not be found.</p>
+        <div class="progress">
+            <div id="recoveryProgress"></div>
         </div>
+        <p id="recoveryText">Collecting error information... 0%</p>
+        <button onclick="recoverSystem()">Advanced recovery options</button>
+    </div>
+</div>
 
-        <div id="window" class="window">
-            <div class="window-header">
-                <span id="window-title">NOVA App</span>
-                <button onclick="closeApp()">✕</button>
-            </div>
-            <div id="window-content" class="window-content">
-            </div>
-        </div>
+<div id="desktop" class="desktop">
 
-        <div id="start-menu" class="start-menu">
-            <h2>NOVA OS</h2>
-            <input placeholder="Search apps...">
-            <div onclick="openApp('Files')">📁 Files</div>
-            <div onclick="openApp('Browser')">🌐 Browser</div>
-            <div onclick="openApp('Settings')">⚙️ Settings</div>
-            <div onclick="openApp('About NOVA')">💻 About</div>
-        </div>
-
-        <div class="taskbar">
-            <button class="start-button" onclick="toggleStart()">◈</button>
-            <span class="taskbar-name">NOVA</span>
-            <div class="taskbar-right">
-                <span>Wi-Fi ◉</span>
-                <span id="clock">00:00</span>
-            </div>
-        </div>
-
+    <div class="desktop-icons">
+        <div onclick="openApp('Files')">📁<span>This PC</span></div>
+        <div onclick="openApp('Browser')">🌐<span>Browser</span></div>
+        <div onclick="openApp('Store')">🛍️<span>App Store</span></div>
+        <div onclick="openApp('Settings')">⚙️<span>Settings</span></div>
+        <div onclick="openApp('About')">💻<span>About NOVA</span></div>
     </div>
 
-    <script src="script.js"></script>
+    <div id="windows"></div>
+
+    <div id="startMenu" class="start-menu">
+        <h2>NOVA OS</h2>
+        <input id="appSearch" placeholder="Search apps..." oninput="filterApps()">
+        <div id="appList"></div>
+        <button onclick="lockPC()">Lock device</button>
+    </div>
+
+    <div id="taskbar">
+        <button class="start-button" onclick="toggleStart()">◈</button>
+        <div id="taskbarApps"></div>
+        <div class="system-tray">
+            <span>◉ Wi-Fi</span>
+            <span id="clock"></span>
+        </div>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
-
